@@ -1,18 +1,70 @@
+#include <iostream>
+#include <string>
+#include <cctype>
+#include <iomanip>
+#include <fstream>
+#include <ctime>
+#include <cstdlib>
+
+using std::string;
+using std::cout;
+using std::cin;
+using std::endl;
+using std::setw;
+using std::left;
+using std::right;
+using std::fixed;
+using std::setprecision;
+using std::ofstream;
+using std::ifstream;
+
 // CIS 5 Final Project
 // Programming Concepts and Methodology I
 // Moreno Valley College, Fall 2026
-// Student name:
-//
-// Write your program in this file. Your program must use variables,
-// if/else, a loop, functions, at least one array, a pointer, a
-// reference, std::string, a struct, iostream, iomanip (including setw),
-// and one additional library from Week 15: fstream, cctype, or rand.
-// Classes, the vector container, and images are not allowed.
+// Student name: Jayden MB
 
-#include <iostream>
-#include <string>
+
+
+struct Row {
+	string name;
+	double score;
+};
+
+
+void printRow(const Row& r)
+{
+	cout << left << setw(8) << r.name
+		<< right << setw(10) << r.score
+		<< endl;
+}
 
 int main() {
-  std::cout << "CIS 5 Final Project\n";
-  return 0;
+
+	Row rows[3] = {
+	   {"Ada", 85.6}, {"Ben", 78}, {"Cy", 94.27}
+	};
+	
+
+	cout << left << setw(8) << "Name"
+		<< right << setw(10) << "Score"
+		<< endl;
+	for (int i = 0; i < 3; ++i) {
+		printRow(rows[i]);
+	}
+
+	cout << endl << " " << endl;
+
+	cout << left << setw(8) << "Name"
+		<< right << setw(10) << fixed << setprecision(1) << "Score"
+		<< endl;
+
+	ofstream out("report.txt");
+	for (int i = 0; i < 3; ++i) {
+		printRow(rows[i]);
+	}
+	out.close();
+
+	cout << "Wrote report.txt" << endl;
+
+	return 0;
 }
